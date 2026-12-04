@@ -59,15 +59,15 @@ class Department(OrganizationComponent):
 
 
 if __name__ == "__main__":
-    alice = Employee("Alice", 5000)
-    bob = Employee("Bob", 4500)
+    sam = Employee("Sam", 5000)
+    jessica = Employee("Jessica", 4500)
     carol = Employee("Carol", 4000)
     john = Employee("John", 6000)
     jake = Employee("Jake", 4000)
 
     dev_team = Department("Dev Team")
-    dev_team.add(alice)
-    dev_team.add(bob)
+    dev_team.add(sam)
+    dev_team.add(jessica)
     dev_team.add(john)
 
     hr = Department("HR")
@@ -81,12 +81,12 @@ if __name__ == "__main__":
     company.show()
 
     print("\nTotal salaries:")
-    print("Alice: $", alice.getTotalSalary())
+    print("Sam: $", sam.getTotalSalary())
     print("Dev Team: $", dev_team.getTotalSalary())
     print("Company: $", company.getTotalSalary())
 
     print("\nTask for one employee:")
-    alice.doOperation("Fix bug")
+    sam.doOperation("Fix bug")
 
     print("\nTask for Dev team:")
     dev_team.doOperation("Write tests")
