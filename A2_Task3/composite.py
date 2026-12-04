@@ -15,7 +15,6 @@ class OrganizationComponent(ABC):
     def show(self, level=0):
         pass
 
-
 class Employee(OrganizationComponent):
     #leaf
 
