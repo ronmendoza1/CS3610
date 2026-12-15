@@ -1,11 +1,19 @@
-from Final_Exam import FileReader
+import csv
+import json
 
-def FileReader(filename):
-    with open(filename, 'r') as file:
-        data = file.read()
-    return data
+class FileReader:
+    
+    @staticmethod
+    def read_json(self, path):
+        with open(path, 'r') as file:
+            return json.load(file)
 
-def main():
-    filename = input("Enter the filename to read: ")
-    data = FileReader(filename)
-    print(data)
+    def read_csv(self, path):
+        with open(path, 'r') as file:
+            reader = csv.reader(file)
+            return list(reader)
+
+    
+
+
+

@@ -1,27 +1,23 @@
 #Reads data from JSON File and identifies the product with the highest number of orders.
 #Results to a saved file
+from Final_Exam.ReportTemplate import ReportTemplate
+from ReportLogger import ReportLogger
+from ReportExporter import ReportExporter
+from FileReader import FileReader
 
-from fileinput import filename
+class ProductReport(ReportTemplate):
+    def _extractData(self):
+        return self._reader.read(self._file)
 
-from Final_Exam import FileReader, ReportExporter
+    def _processedData(self, data):
+        return "Product with the highest number of orders: " + self._analyzer.analyze(data)["top_order"]["product_name"]
 
+    def _exportData(self, data):
+        if self._exporter.destination == ReportExporter.CONSOLE:
+            raise ValueError("Console export is not implemented for ProductReport.")
+        super()._exportData(data)
 
-print("Product Report")
-print("======================")
-
-def main():
-
-    while True:
-
-        ReportExporter.export_report()
-        ReportExporter.calculate_average()
-        FileReader.FileReader(filename)
-
-        if FileReader.FileReader(filename) == True:
-            print("Sucess!")
-        else:
-            break
-            return False
+        
 
 
         
