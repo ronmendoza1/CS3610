@@ -30,20 +30,27 @@ a single ReportProcessor interface with an operation such as generateReport(). T
 reading the file, processing the data, exporting the result and recording execution details.
 
 4. The app must process multiple files (for example, 2 CSV Files and one JSON File) without requiring the client to coordinate the individual subsytems.
-___________________________________________________________________________________________________________________________________________________
+___________________________________________________________________________________________________________________________________________________________________
 
-Task 1:
+#Task 1:
 
-The method I chose is: Template and Facade.
+The design pattern combination I chose is: Template Method + Facade.
 
 Explanation:
 
-First and foremost I chose Facade as the application design pattern to implement of making a one simplified, interface to a set of subsytems, in this case doing so, will shield the client (application user) from complexity; using only RemoteProcessor which already embedds its subsystem such as FileReader, DataAnalyzer, ReportExporter, and ReportLogger in which each have a function.
+1. First and foremost I chose Facade as the application design pattern to implement of making a one simplified, interface to a set of subsytems, in this case doing so, will shield the client (application user) from complexity; using only RemoteProcessor which already embedds its subsystem such as FileReader, DataAnalyzer, ReportExporter, and ReportLogger in which each have a function.
 
-Why it fits: To be more specific, and this is also shown in the UML Diagram, ReportProcessor will have a function generate
+Why it fits: To be more specific, and this is also shown in the UML Diagram, ReportProcessor will have a function that will generateReport (ie. ReportProcessor.generateReport()) hiding the subsytems from the client.
 
-Moreover, I chose the Template Method to 
+2. Furthermore, I will be implementing the Template Method to define the "skeleton" of an algorithm in a base class and allow the subclasses to show specific steps without modifying the structure of algorithms.
 
-Task 2: On paper instead of draw.io
+Why it fits: To be more speicfic, the Template Method works for obeying the same 3 steps
+1. Type of Files (FileReader)
+2. "highest orders" vs "average age of customers"
+3. file vs console
+___________________________________________________________________________________________________________________________________________________________________
 
-Task 3: I've implemented them under Final_Exam folder which is remote of my repo in GitHub.
+#Task 2: On paper instead of draw.io
+___________________________________________________________________________________________________________________________________________________________________
+
+#Task 3: I've implemented them under Final_Exam folder which is remote of my repo in GitHub.
