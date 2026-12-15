@@ -1,5 +1,7 @@
 Name: Ron Mendoza
+
 Class: CS3610 (Software Engineering)
+
 Description: This is my answers for the given problem in the Practical Component of CS3610 - Final Exam.
 
 The question: 
